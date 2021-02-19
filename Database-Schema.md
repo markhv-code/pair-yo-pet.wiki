@@ -1,6 +1,6 @@
 Schema for PostgreSQL using Sequelize ORM
 
-![Schema Image]()
+![Schema Image](./pyp-db-schema.png)
 
 ## `Users`
 
