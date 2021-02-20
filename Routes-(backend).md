@@ -19,7 +19,7 @@
   * `POST` - create new bestFriends
   * `DELETE` - delete bestFriends
 
-## `/messages`
+## `/api/messages`
 
   * `GET` - get all messages
   * `POST` - create new message
