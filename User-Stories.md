@@ -3,15 +3,15 @@
 - [Authorization](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#authorization)
 - [Sign Up](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#sign-up)
 - [Nav Bar](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#nav-bar)
-- [View Specific Pet](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#view-specific-bathroom)
-- [Create Bathroom](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#create-bathroom)
-- [Review Bathroom](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#review-bathroom)
+- [Browse All Pets](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#browse-all-pets)
+- [View Specific Pet](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#view-specific-pet)
+- [Create a Pet](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#create-a-pet)
+- [Messaging](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#messaging)
 
 # User Story Stretch Goals
 
-- [View User Page](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#view-user-page)
-- [Mark a Bathroom as Favorite](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#mark-a-bathroom-as-favorite)
-- [Messaging](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#messaging)
+- [BestFriends](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#BestFriends)
+
 
 ## Authorization
 
@@ -178,27 +178,27 @@ As a **logged in user** I want to **view a specific pet** so that **I see detail
 
 **Given** that I am a **logged-in user**
 
-1. **When** I am viewing a specific bathroom
-   - **Then** I will see the bathroom at `/bathrooms/:bathroomId(\\d+)` that shows the detials of the bathroom, all connected reviews, and a calendar with ability to book 15 minute increments.
+1. **When** I am viewing a specific pet
+   - **Then** I will see the pet at `/pets/:petId(\\d+)` that shows the details of the pet and the location of the pet owner.
 
-## _Create Bathroom_
+## _Create a Pet_
 
-As a **registered user**, I want to **add new bathrooms to the site**, so that I and others can **book and review them**.
+As a **registered user**, I want to **add a new pet**, so that I and others can **view and match with them**.
 
 ### Questions
 
-- What route will be used to get to the "Create Bathroom" form?
-  - User will be directed to a "Create Bathroom" form via the `/bathrooms/new` route
-  - The form will use a method of `POST` with an action of `/bathrooms`
+- What route will be used to get to the "Create a Pet Profile" form?
+  - User will be directed to a "Create a Pet Profile" form via the `/pets/new` route
+  - The form will use a method of `POST` with an action of `/api/pets`
 - What fields will be shown on the form?
-  - Name (`name`), location (several fields), and a description of the bathroom (`description`)
-  - `bathroomOwnerId` will be set on the backend to id of user who is logged in and creating the bathroom
+  - Everything from Pet Table
+  - `userId` will be set on the backend to id of user who is logged in and creating the pet profile
 - What happens when a user enters invalid credentials?
   - Display errors
-- Where will we redirect a user after creating a bathroom?
-  - To that detailed view page of the newly created bathroom (`/bathrooms/:bathroomId(\\d+)`)
-- What happens if a bathroom already exists with the same name?
-  - Due to the "uniqe" constraints on the fields to create a bathroom, the user will receive an error.
+- Where will we redirect a user after creating a pet profile?
+  - To that detailed view page of the newly created pet profile (`/pets/:petId(\\d+)`)
+- What happens if a pet already exists with the same name?
+  - pets can have the same name
 - How will we protect from cross-site request forgery?
   - We will use the `csurf` package
 
@@ -206,97 +206,20 @@ As a **registered user**, I want to **add new bathrooms to the site**, so that I
 
 **Given** that I am a **logged-in user**
 
-1. **When** I fill in the add bathroom form with valid information
-   - **Then** the new bathroom appears listed.
+1. **When** I fill in the pet profile form with valid information
+   - **Then** the new pet appears listed
 2. - **When** I add invalid or missing information to the form and attempt to submit
    - **Then** the form validations fail and return me to the form with an error message.
 
-## _Review Bathroom_
-
-As a **logged in user**, I want to be able to **review bathrooms** so that I and others **read see my reviews**.
-
-### Questions
-
-- How will a user access the review form for a bathroom?
-  - User will click on a review button which will redirect them to `/reviews/new`
-- What is included on the review form for the bathroom?
-  - reviewText, cleanliness, atmosphere, privacy, ownerQuality
-- What type of elements are used for those form items?
-  - reviewText: `textarea`
-  - all others: `range` element with `min` of `0` and `max` of `5`
-- Where should the user be redirected after reviewing?
-  - User will be redirected to the detailed view of the bathroom they reviewed `/bathrooms/:bathroomId(\\d+)`
-- How will we protect from cross-site request forgery?
-  - We will use the `csurf` package
-
-### Acceptance Criteria
-
-**Given** that I'm a logged-in user and
-
-1. **When** I'm on the `/reviews/new` route
-   - **Then** there will be a review form with four fields (described above) and a "Submit" button to submit the form.
-2. **When** I try to fill out the form with invalid inputs press the "Submit" button
-   - **Then** at the bottom of the form, I will see errors displayed
-3. **When** I try to fill out the form with valid inputs and press press the "Submit" button
-   - **Then** I will be redirected to the detailed view of the bathroom I reviewed `/bathrooms/:bathroomId(\\d+)`
-
-&nbsp;
-
-# User Stories Stretch Goals
-
-## _View User Page_
-
-As a **logged in user**, I want to be able to **view my own and others' user page** so that I can **see bathrooms I or others own**.
-
-### Questions
-
-- How will a user navigate to their own bathrooms page?
-  - By clicking on "My Toilets" in profile dropdown in the [navbar](https://github.com/zduvall/Toilet-Surfing/wiki/User-Stories#nav-bar).
-- How will the user's page look?
-  - At the top of the page it will say "`userName`'s Forest", followed by their "`userName`'s Climber Score" ([handled below](https://github.com/zduvall/Toilet-Surfing/wiki/User-Stories#climber-score), defaults to `0`) an unordered list of "bathrooms I have climbed" and then "bathrooms I want to climb".
-  - Formatting can be the same as the `/bathrooms` view
-- Should we show something different for a new user because there will be no bathrooms in the forest?
-  - When there are no bathrooms, show an extra link in the middle of the page that redirects to `/bathrooms` with an invitation to "Grow your forest by adding bathrooms you have climbed or want to climb!".
-- What will happen when a user clicks on a bathroom name?
-  - The same thing that happens when they click on a bathroom name in the `/bathrooms` view. They will be redirected to the detailed view of the bathroom at `/bathrooms/:id(\\d+)`.
-- Will users be able to remove bathrooms from their forest?
-  - As a stretch goal, a "remove" button will be available next to bathrooms in the forest, only when a user is looking at their own forest. This will remove bathrooms by deleting the coresponding entry in the `bathroomConnections` table with a `DELETE` request to `/bathroomConnections`. The correction row in the table will be found using `where` with the `bathroomId` and `userId`.
-
-### Acceptance Criteria
-
-**Given** that I'm a logged-in user and
-
-1. **When** I am viewing my own forest page
-   - **Then** I will see "`userName`'s Foest" at the top, followed by a list of "bathrooms I have climbed" and then "bathrooms I want to climb".
-2. **When** I click on the bathroom names of bathrooms in my forest
-   - **Then** I will be redirected to that bathrooms detailed page view at `/bathrooms/:id(\\d+)`
-
-## _Mark a Bathroom as Favorite_
-
-As a **logged-in-user** I want to be able to **favorite** a bathroom, so that I can I keep a record of my **favorite bathrooms** that I’ve used or want to use.
-
-### Questions
-
-* How would the page let the user know a bathroom has been “favorited”?
-  * It changes the color of the star next to the bathroom.
-* How would the app update the database with the “favorited” bathrooms?
-  * We will use sequelize to create a new entry in the joins table
-
-### Acceptance Criteria
-
-**Given** I am a user that’s signed in.
-  1. **When** I click to **favorite a bathroom** 
-      * **Then** the new bathroom appears listed.
-
 ## _Messaging_
 
-As a **logged-in-user** I want to be able to **message** another user, so that I can **coordinate bookings or otherwise communicate**.
+As a **logged-in-user** I want to be able to **message** another user, so that I can **coordinate playdates with other pets**.
 
 ### Questions
 
 * Who can a user message?
-  * Any other user by clicking on message on that user's profile
-* How would the user see messages they have already sent
+  * Any other user by clicking on the "send message" button on the users profile 
+* How would the user see messages they have already sent/received
   * Via the profile dropdown menu
 
 ### Acceptance Criteria
@@ -304,3 +227,22 @@ As a **logged-in-user** I want to be able to **message** another user, so that I
 **Given** I am a user that’s signed in.
   1. **When** I message another user. 
       * **Then** that message will appear in the other users messages.
+
+
+
+# User Stories Stretch Goals
+## _BestFriends_
+
+As a **logged-in-user** I want to be able to **BestFriend** a pet, so that I can keep a record of my pets **BestFriends** 
+### Questions
+
+* How would the page let the user know a pet has a “BestFriend”?
+  * Detail view can contain a list of best friends  
+* How would the app update the database with the new friendship?
+  * We will use flask to create a new entry in our bestfriends table 
+
+### Acceptance Criteria
+
+**Given** I am a user that’s signed in.
+  1. **When** I click **add as BestFriend** 
+      * **Then** a drop down option will appear for which of my pets will have the selected pet as a best friend. 
