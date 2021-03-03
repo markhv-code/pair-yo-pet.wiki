@@ -3,9 +3,8 @@
 - [Authorization](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#authorization)
 - [Sign Up](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#sign-up)
 - [Nav Bar](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#nav-bar)
-- [Browse All Pets](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#browse-all-pets)
-- [View Specific Pet](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#view-specific-pet)
-- [Create a Pet](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#create-a-pet)
+- [Search](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#search)
+- [Create a Question](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#Create-a-question)
 - [Messaging](https://github.com/markhv-code/pair-yo-pet/wiki/User-Stories#messaging)
 
 # User Story Stretch Goals
