@@ -13,7 +13,7 @@
   * `PUT` - update pet information
   * `DELETE` - delete pet
 
-## `/api/best-friends`
+## `/api/best-friends` (planned)
 
   * `GET` - get all bestFriends
   * `POST` - create new bestFriends
@@ -23,3 +23,4 @@
 
   * `GET` - get all messages
   * `POST` - create new message
+  * `DELETE` - delete messages
